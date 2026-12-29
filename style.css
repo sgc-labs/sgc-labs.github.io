@@ -57,6 +57,7 @@ p { margin: 0 0 1rem; }
 
 h2 {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .75rem;
   margin: 0 0 1rem;
@@ -64,8 +65,11 @@ h2 {
   line-height: 1.25;
 }
 
+h2 span { flex: 1 1 min-content; min-width: 0; }
+
 .feature { display: grid; grid-template-columns: 1fr 20rem; gap: 2rem; align-items: center; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+.pair > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 1.5rem 0 0; }
 
@@ -87,9 +91,9 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 44rem) {
-  body { padding-top: 1.25rem; }
+  body { padding: 1.25rem min(1.25rem, 5vw) 3rem; overflow-wrap: break-word; }
   .lead { font-size: 1.1875rem; }
-  .card { padding: 1.25rem; }
-  .feature, .pair { grid-template-columns: 1fr; }
+  .card { padding: min(1.25rem, 5vw); }
+  .feature, .pair { grid-template-columns: minmax(0, 1fr); }
   .feature picture { max-width: 20rem; margin: 0 auto; }
 }
